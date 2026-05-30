@@ -577,7 +577,7 @@ endif()
 # ##############################################################################
 # pjmedia-codec
 
-add_library(pjmedia-codec
+set(pjmedia_codec_sources
   src/pjmedia-codec/amr_sdp_match.c
   src/pjmedia-codec/audio_codecs.c
   src/pjmedia-codec/bcg729.c
@@ -593,7 +593,6 @@ add_library(pjmedia-codec
   src/pjmedia-codec/ilbc.c
   src/pjmedia-codec/l16.c
   src/pjmedia-codec/lyra.cpp
-  src/pjmedia-codec/opencore_amr.c
   src/pjmedia-codec/speex_codec.c
   src/pjmedia-codec/openh264.cpp
   src/pjmedia-codec/opus.c
@@ -601,6 +600,12 @@ add_library(pjmedia-codec
   src/pjmedia-codec/vpx_packetizer.c
   src/pjmedia-codec/vpx.c
 )
+
+if(PJMEDIA_WITH_OPENCORE_AMRNB_CODEC)
+  list(APPEND pjmedia_codec_sources src/pjmedia-codec/opencore_amr.c)
+endif()
+
+add_library(pjmedia-codec ${pjmedia_codec_sources})
 
 # headers
 target_sources(pjmedia-codec
